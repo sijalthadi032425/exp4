@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Language Learning Platform</title>
+  <style>
+    :root {
+      --primary-color: #1e2547;
+      --secondary-color: #4068e7;
+      --accent-color: #cfd6ff;
+      --background-color: #f0f4f8;
+      --white-color: #fff;
+      --text-color: #333;
+      --text-dark: #1e2547;
+      --box-shadow-light: 0 8px 42px rgba(60, 60, 120, 0.14);
+      --box-shadow-nav: 0 2px 14px rgba(30, 37, 71, 0.10);
+      --border-radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      height: 100%;
+      background: var(--background-color);
+      color: var(--text-color);
+    }
+
+    .landing-background {
+      height: 100vh;
+      background: url('background.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 66px;
+    }
+
+    .welcome-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px 60px;
+      border-radius: 18px;
+      box-shadow: var(--box-shadow-light);
+      text-align: center;
+      max-width: 450px;
+    }
+
+    .welcome-box h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .welcome-box p {
+      font-size: 18px;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    .navbar {
+      width: 100vw;
+      background: var(--primary-color);
+      color: var(--white-color);
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      height: 66px;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--box-shadow-nav);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      height: 46px;
+      margin-right: 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(30, 37, 47, 0.13);
+    }
+
+    .navbar-title {
+      font-size: 26px;
+      font-weight: bold;
+      margin-right: 36px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      margin: 0 30px 0 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 6px;
+      transition: background 0.16s, color 0.16s;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a:focus {
+      background: #394070;
+      color: var(--white-color);
+      outline: none;
+    }
+
+    .login-form {
+      display: flex;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .login-form input {
+      padding: 7px 14px;
+      border: 1.2px solid var(--accent-color);
+      border-radius: var(--border-radius);
+      font-size: 15px;
+      transition: border 0.2s, box-shadow 0.2s;
+      outline: none;
+      background: #f6f9ff;
+    }
+
+    .login-form input:focus {
+      border: 1.7px solid var(--secondary-color);
+      box-shadow: 0 0 8px #d2ddf6;
+    }
+
+    .login-form button {
+      background: var(--secondary-color);
+      color: var(--white-color);
+      border: none;
+      border-radius: var(--border-radius);
+      padding: 7px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(64, 104, 231, 0.14);
+    }
+
+    .login-form button:hover,
+    .login-form button:focus {
+      background: #233985;
+      box-shadow: 0 6px 18px rgba(64, 104, 231, 0.137);
+    }
+
+    .login-message {
+      display: none;
+      background: #e6f7e6;
+      border: 1px solid #a3d7a3;
+      color: #246824;
+      padding: 12px 16px;
+      margin: 80px auto 0;
+      max-width: 500px;
+      border-radius: var(--border-radius);
+      font-size: 16px;
+      box-shadow: var(--box-shadow-light);
+    }
+
+    @media (max-width: 950px) {
+      .navbar {
+        height: auto;
+        padding: 15px 20px;
+        flex-wrap: wrap;
+      }
+      .navbar-title {
+        margin-right: 12px;
+      }
+      .nav-links {
+        margin: 10px 0;
+        gap: 14px;
+        width: 100%;
+        justify-content: center;
+      }
+      .login-form {
+        margin-left: 0;
+        margin-top: 10px;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .landing-background {
+        padding-top: 150px;
+      }
+      .login-form {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .login-form input, .login-form button {
+        width: 100%;
+      }
+      .welcome-box {
+        padding: 22px 14px;
+        max-width: 90%;
+      }
+      .login-message {
+        margin: 120px auto 0;
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" aria-label="Main Navigation">
+    <a href="#">
+      <img src="data:image/png;base64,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" alt="LinguaLearn Logo" class="logo" />
+    </a>
+    <span class="navbar-title">LanguageLearn</span>
+    <ul class="nav-links">
+      <li><a href="https://www.figma.com/community/file/1304735816721768168/online-language-learning-platform">Home</a></li>
+      <li><a href="https://www.coursera.org/browse/language-learning">Courses</a></li>
+      <li><a href="https://www.educate-me.co/blog/lms-pricing">Pricing</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <form class="login-form" id="loginForm" autocomplete="off">
+      <label for="username" class="visually-hidden">Username</label>
+      <input type="text" id="username" placeholder="Username" required />
+      <label for="password" class="visually-hidden">Password</label>
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+  </nav>
+
+  <div class="login-message" id="loginMessage">
+    ✅ Welcome back! You have successfully logged in.
+  </div>
+
+  <div class="landing-background">
+    <div class="welcome-box">
+      <h1>Welcome to LanguageLearn</h1>
+      <p>Master a new language with interactive lessons and real-world practice.</p>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const loginMessage = document.getElementById('loginMessage');
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      loginMessage.style.display = 'block';
+      loginMessage.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
